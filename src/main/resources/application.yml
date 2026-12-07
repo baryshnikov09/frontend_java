@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  main:
+    allow-circular-references: true
+  application:
+    name: student
+  jpa:
+    hibernate.ddl-auto: validate
+  liquibase:
+    default-schema: students_schema
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/students_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:1}
+    hikari:
+      connection-init-sql: CREATE SCHEMA IF NOT EXISTS students_schema; SET search_path TO students_schema;
+      connection-timeout: 10000
